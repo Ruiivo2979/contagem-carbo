@@ -1,0 +1,7 @@
+CONTAGEM DE CARBOIDRATOS - PROTOTIPO
+
+1. Extraia este arquivo ZIP.
+2. Abra a pasta extraida.
+3. Toque em index.html e escolha Chrome.
+
+Este prototipo demonstra a interface e o calculo proporcional. Nao inclui base TACO completa; confirme os valores nutricionais em fonte confiavel. Nao calcula doses de insulina.
