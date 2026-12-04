@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contagem de Carboidratos</title>
+<style>
+:root{font-family:Arial,sans-serif;color:#172033;background:#f4f7fb}
+body{margin:0;padding:18px;font-size:19px;line-height:1.45}
+main{max-width:680px;margin:auto;background:white;padding:22px;border-radius:18px;box-shadow:0 3px 18px #0001}
+h1{font-size:30px;margin:0 0 8px} .muted{color:#4b5563;font-size:16px}
+label{display:block;font-weight:700;margin-top:18px}
+input,select,button{font:inherit;width:100%;padding:14px;margin-top:7px;border:2px solid #aab5c5;border-radius:10px;box-sizing:border-box}
+button{background:#1457a6;color:white;border:0;font-weight:700;margin-top:18px}
+button.secondary{background:#e8eef7;color:#172033}
+.suggestions{border:1px solid #ccd4df;border-radius:10px;margin-top:4px;overflow:hidden}
+.suggestions button{margin:0;border-radius:0;background:white;color:#172033;text-align:left;border-bottom:1px solid #ddd}
+.total{font-size:27px;font-weight:800;background:#eaf3ff;padding:16px;border-radius:12px;margin-top:20px}
+.item{padding:12px 0;border-bottom:1px solid #ddd}
+.notice{background:#fff5d9;padding:12px;border-radius:10px;font-size:15px;margin-top:14px}
+</style>
+</head>
+<body><main>
+<h1>Contagem de Carboidratos</h1>
+<p class="muted">Registre os alimentos e acompanhe os carboidratos da refeição.</p>
+<label for="food">Nome do alimento</label>
+<input id="food" placeholder="Digite para pesquisar..." autocomplete="off">
+<div id="suggestions" class="suggestions" hidden></div>
+<label for="grams">Quantidade consumida (gramas)</label>
+<input id="grams" type="number" min="0" step="0.1" placeholder="Ex.: 100">
+<label for="carbs">Carboidratos na quantidade de referência (g)</label>
+<input id="carbs" type="number" min="0" step="0.1" placeholder="Informe o valor confirmado na sua fonte">
+<label for="ref">Quantidade de referência (gramas)</label>
+<input id="ref" type="number" min="1" step="1" value="100">
+<button id="add">Adicionar à refeição</button>
+<div id="items"></div>
+<div class="total">Total: <span id="total">0,0</span> g de carboidratos</div>
+<button class="secondary" id="clear">Limpar refeição</button>
+<div class="notice"><b>Atenção:</b> esta versão é um protótipo para testar a interface. Ela não contém uma base TACO completa nem valida valores nutricionais. Confirme os dados na fonte nutricional indicada pela sua equipe de saúde. Não calcula nem recomenda doses de insulina.</div>
+</main>
+<script>
+const foods=["Arroz branco cozido","Arroz integral cozido","Feijão carioca cozido","Feijão preto cozido","Batata inglesa cozida","Pão francês","Banana-prata","Maçã com casca","Leite integral"];
+const food=document.getElementById('food'), box=document.getElementById('suggestions');
+food.addEventListener('input',()=>{const q=food.value.toLocaleLowerCase('pt-BR');box.innerHTML='';const found=foods.filter(x=>x.toLocaleLowerCase('pt-BR').includes(q));box.hidden=!q||!found.length;found.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>{food.value=x;box.hidden=true;document.getElementById('grams').focus()};box.appendChild(b)})});
+let total=0;
+document.getElementById('add').onclick=()=>{const name=food.value.trim(),g=Number(document.getElementById('grams').value),c=Number(document.getElementById('carbs').value),r=Number(document.getElementById('ref').value);if(!name||!(g>0)||!(c>=0)||!(r>0)){alert('Preencha alimento, peso, carboidratos e quantidade de referência.');return}const value=g*c/r;total+=value;const d=document.createElement('div');d.className='item';d.textContent=`${name} — ${g} g — ${value.toFixed(1).replace('.',',')} g de carboidratos`;document.getElementById('items').appendChild(d);document.getElementById('total').textContent=total.toFixed(1).replace('.',',');food.value='';document.getElementById('grams').value='';document.getElementById('carbs').value='';box.hidden=true;food.focus()};
+document.getElementById('clear').onclick=()=>{total=0;document.getElementById('items').innerHTML='';document.getElementById('total').textContent='0,0'};
+</script></body></html>
